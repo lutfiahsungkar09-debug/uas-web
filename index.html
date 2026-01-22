@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluasi Proses Pembelajaran</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pink-pastel: #FFD6E7;
+            --pink-medium: #FF9EC0;
+            --pink-dark: #FF6B9D;
+            --blue-pastel: #B8E1FF;
+            --blue-medium: #87CEEB;
+            --blue-dark: #5CB0FF;
+            --purple-pastel: #D9C5F4;
+            --yellow-pastel: #FFF9C4;
+            --green-pastel: #C8FACD;
+            --text-dark: #4A4A4A;
+            --text-medium: #6B6B6B;
+            --text-light: #8A8A8A;
+            --white: #FFFFFF;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --shadow-light: rgba(0, 0, 0, 0.03);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, var(--pink-pastel) 0%, var(--blue-pastel) 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .bubble-1 {
+            width: 80px;
+            height: 80px;
+            top: 10px;
+            left: 10%;
+        }
+        
+        .bubble-2 {
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 15%;
+        }
+        
+        .bubble-3 {
+            width: 40px;
+            height: 40px;
+            top: 40%;
+            right: 5%;
+        }
+        
+        .title-container {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 30px;
+            padding: 30px 40px;
+            box-shadow: 0 10px 25px var(--shadow);
+            backdrop-filter: blur(5px);
+            border: 3px solid var(--white);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .title-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--pink-medium), var(--blue-medium), var(--pink-medium));
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        .title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.2rem;
+            color: var(--pink-dark);
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0px rgba(255, 214, 231, 0.7);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title::after {
+            content: "✨📚🎓";
+            position: absolute;
+            top: -15px;
+            right: -50px;
+            font-size: 1.8rem;
+        }
+        
+        .subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            color: var(--text-medium);
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+        
+        /* Card Form Styles */
+        .card {
+            background-color: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px var(--shadow);
+            transition: all 0.4s ease;
+            border: 3px solid var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, var(--pink-medium), var(--blue-medium));
+        }
+        
+        .card-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: var(--blue-medium);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--pink-pastel);
+        }
+        
+        .card-title i {
+            color: var(--pink-medium);
+            font-size: 1.8rem;
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            color: var(--pink-dark);
+            margin: 30px 0 20px;
+            padding-left: 15px;
+            border-left: 5px solid var(--blue-pastel);
+        }
+        
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+        
+        .emoji-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        select, textarea {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid var(--pink-pastel);
+            border-radius: 18px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            background-color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blue-medium);
+            box-shadow: 0 0 0 4px rgba(135, 206, 235, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Rating Styles */
+        .rating-section {
+            background-color: rgba(255, 214, 231, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px dashed var(--pink-pastel);
+        }
+        
+        .rating-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 20px;
+        }
+        
+        @media (max-width: 1100px) {
+            .rating-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .rating-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            transition: transform 0.3s ease;
+        }
+        
+        .rating-item:hover {
+            transform: translateY(-3px);
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+        
+        .rating-text {
+            flex: 1;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            padding-right: 20px;
+        }
+        
+        .rating-scale {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .rating-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .rating-option:hover {
+            transform: scale(1.1);
+        }
+        
+        .rating-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 5px;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .rating-circle:hover {
+            transform: scale(1.15);
+        }
+        
+        .rating-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        /* Checkbox Styles */
+        .checkbox-section {
+            background-color: rgba(184, 225, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 2px dashed var(--blue-pastel);
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox-item:hover {
+            background-color: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+        }
+        
+        .checkbox-item input {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--pink-medium);
+            cursor: pointer;
+        }
+        
+        .checkbox-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        
+        /* Button Styles */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--pink-medium) 0%, var(--pink-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.3);
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(135deg, var(--blue-medium) 0%, var(--blue-dark) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(135, 206, 235, 0.4);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(2px);
+        }
+        
+        .btn-submit i {
+            margin-right: 15px;
+        }
+        
+        .btn-submit::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .btn-submit:hover::after {
+            left: 100%;
+        }
+        
+        /* Summary Section */
+        .summary {
+            background-color: var(--white);
+            border-radius: 30px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px var(--shadow);
+            display: none;
+        }
+        
+        .summary-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            color: var(--pink-dark);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .summary-card {
+            background-color: rgba(255, 214, 231, 0.2);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid var(--pink-pastel);
+            transition: transform 0.3s ease;
+        }
+        
+        .summary-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .summary-card.blue {
+            background-color: rgba(184, 225, 255, 0.2);
+            border-color: var(--blue-pastel);
+        }
+        
+        .summary-card.green {
+            background-color: rgba(200, 250, 205, 0.2);
+            border-color: var(--green-pastel);
+        }
+        
+        .summary-card h4 {
+            margin-bottom: 15px;
+            color: var(--blue-medium);
+            font-size: 1.3rem;
+        }
+        
+        .summary-card.blue h4 {
+            color: var(--blue-dark);
+        }
+        
+        .summary-card.green h4 {
+            color: #4CAF50;
+        }
+        
+        .summary-rating {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+        
+        .summary-card.blue .summary-rating {
+            color: var(--blue-dark);
+        }
+        
+        .summary-card.green .summary-rating {
+            color: #4CAF50;
+        }
+        
+        .rating-stars {
+            font-size: 1.8rem;
+            margin-top: 10px;
+            color: #FFD700;
+        }
+        
+        .closing-message {
+            text-align: center;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 214, 231, 0.3), rgba(184, 225, 255, 0.3));
+            border-radius: 25px;
+            margin-top: 30px;
+            border: 2px dotted var(--pink-medium);
+            font-weight: 500;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-medium);
+            font-size: 0.95rem;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.4rem;
+            }
+            
+            .title::after {
+                right: -40px;
+                font-size: 1.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+                padding: 12px 20px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .card-title {
+                font-size: 1.7rem;
+            }
+            
+            .rating-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rating-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .rating-text {
+                padding-right: 0;
+            }
+            
+            .rating-scale {
+                align-self: center;
+            }
+            
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .title::after {
+                position: static;
+                display: block;
+                margin-top: 10px;
+            }
+            
+            .rating-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            .btn-submit {
+                padding: 18px;
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Animations */
+        @keyframes bubble {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .bubble-animation {
+            animation: bubble 0.5s ease;
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Star rating selected state */
+        .rating-circle.selected {
+            transform: scale(1.2);
+            border-color: var(--blue-medium);
+        }
+        
+        .rating-1 { background-color: #FFE0E0; color: #FF6B6B; }
+        .rating-2 { background-color: #FFEDCC; color: #FFA726; }
+        .rating-3 { background-color: #FFF9C4; color: #FFD54F; }
+        .rating-4 { background-color: #E8F5E9; color: #66BB6A; }
+        .rating-5 { background-color: #E3F2FD; color: #42A5F5; }
+        
+        /* Scroll to top button */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--pink-medium);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top:hover {
+            background-color: var(--blue-medium);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-decoration">
+                <div class="bubble bubble-1 float-animation"></div>
+                <div class="bubble bubble-2 float-animation" style="animation-delay: 0.5s;"></div>
+                <div class="bubble bubble-3 float-animation" style="animation-delay: 1s;"></div>
+            </div>
+            
+            <div class="title-container">
+                <h1 class="title">Evaluasi Proses Pembelajaran</h1>
+                <p class="subtitle">"Wadah masukan mahasiswa untuk mendukung peningkatan kualitas pembelajaran dan layanan kampus"</p>
+            </div>
+        </header>
+        
+        <main>
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-graduation-cap"></i> Form Evaluasi Mahasiswa</h2>
+                <p style="margin-bottom: 30px; color: var(--text-medium); font-style: italic; background-color: rgba(255, 214, 231, 0.2); padding: 20px; border-radius: 15px; border-left: 5px solid var(--pink-medium);">
+                    <i class="fas fa-info-circle"></i> Form ini bertujuan untuk memberikan umpan balik terhadap pembelajaran dan layanan kampus.
+                </p>
+                
+                <form id="evaluationForm">
+                    <h3 class="section-title"><i class="fas fa-user-graduate"></i> A. Data Umum</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="evaluationType" class="emoji-label"><i class="fas fa-clipboard-check"></i> Jenis Evaluasi</label>
+                            <select id="evaluationType" name="evaluationType" required>
+                                <option value="" disabled selected>Pilih jenis evaluasi...</option>
+                                <option value="Evaluasi Berkala">Evaluasi Berkala</option>
+                                <option value="Evaluasi Tengah Semester">Evaluasi Tengah Semester</option>
+                                <option value="Evaluasi Akhir Semester">Evaluasi Akhir Semester</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="faculty" class="emoji-label"><i class="fas fa-university"></i> Fakultas</label>
+                            <select id="faculty" name="faculty" required>
+                                <option value="" disabled selected>Pilih fakultas...</option>
+                                <option value="Fakultas Ilmu Sosial dan Ilmu Politik">Fakultas Ilmu Sosial dan Ilmu Politik</option>
+                                <option value="Fakultas Keguruan dan Ilmu Pendidikan">Fakultas Keguruan dan Ilmu Pendidikan</option>
+                                <option value="Fakultas Teknik">Fakultas Teknik</option>
+                                <option value="Fakultas Ekonomi dan Bisnis">Fakultas Ekonomi dan Bisnis</option>
+                                <option value="Fakultas Hukum">Fakultas Hukum</option>
+                                <option value="Fakultas Perikanan dan Ilmu Kelautan">Fakultas Perikanan dan Ilmu Kelautan</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="semester" class="emoji-label"><i class="fas fa-calendar-alt"></i> Semester</label>
+                            <select id="semester" name="semester" required>
+                                <option value="" disabled selected>Pilih semester...</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                                <option value="5">Semester 5</option>
+                                <option value="6">Semester 6</option>
+                                <option value="7">Semester 7</option>
+                                <option value="8">Semester 8</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-chalkboard-teacher"></i> B. Evaluasi Proses Pembelajaran</h3>
+                    <div class="rating-section">
+                        <div class="rating-grid" id="learningEvaluation">
+                            <!-- Learning evaluation items will be generated by JS -->
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-building"></i> C. Evaluasi Layanan dan Fasilitas Kampus</h3>
+                    <div class="rating-section">
+                        <div class="rating-grid" id="campusEvaluation">
+                            <!-- Campus evaluation items will be generated by JS -->
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-user-check"></i> D. Refleksi Mahasiswa</h3>
+                    <div class="checkbox-section">
+                        <div class="checkbox-group" id="reflectionSection">
+                            <!-- Reflection items will be generated by JS -->
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-title"><i class="fas fa-edit"></i> E. Kolom Saran</h3>
+                    <div class="form-group">
+                        <textarea id="suggestion" name="suggestion" placeholder="Silakan berikan saran secara santun dan konstruktif demi peningkatan kualitas pembelajaran dan layanan kampus..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Kirim Evaluasi
+                    </button>
+                </form>
+            </div>
+            
+            <div class="summary" id="summarySection">
+                <h2 class="summary-title"><i class="fas fa-chart-pie"></i> Ringkasan Evaluasi Anda</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h4>Jenis Evaluasi</h4>
+                        <p id="summaryEvaluationType">-</p>
+                    </div>
+                    <div class="summary-card blue">
+                        <h4>Fakultas</h4>
+                        <p id="summaryFaculty">-</p>
+                    </div>
+                    <div class="summary-card green">
+                        <h4>Semester</h4>
+                        <p id="summarySemester">-</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>Evaluasi Pembelajaran</h4>
+                        <p class="summary-rating" id="learningRating">-</p>
+                        <div class="rating-stars" id="learningStars"></div>
+                    </div>
+                    <div class="summary-card blue">
+                        <h4>Evaluasi Kampus</h4>
+                        <p class="summary-rating" id="campusRating">-</p>
+                        <div class="rating-stars" id="campusStars"></div>
+                    </div>
+                    <div class="summary-card green">
+                        <h4>Rata-rata Keseluruhan</h4>
+                        <p class="summary-rating" id="overallRating">-</p>
+                        <div class="rating-stars" id="overallStars"></div>
+                    </div>
+                </div>
+                
+                <div class="closing-message">
+                    <i class="fas fa-heart" style="color: #FF6B9D; margin-right: 15px;"></i>
+                    Masukan Anda sangat berarti bagi peningkatan kualitas pembelajaran dan layanan kampus
+                    <i class="fas fa-heart" style="color: #FF6B9D; margin-left: 15px;"></i>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2023 Evaluasi Proses Pembelajaran - Website ini dikembangkan untuk mendukung peningkatan kualitas pendidikan dan layanan kampus</p>
+            <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-light);">
+                <i class="fas fa-exclamation-circle"></i> Data evaluasi digunakan secara anonim dan bertujuan akademik
+            </p>
+        </footer>
+        
+        <div class="scroll-top" id="scrollTop">
+            <i class="fas fa-chevron-up"></i>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Data for evaluation items
+            const learningEvaluationItems = [
+                "Kejelasan penyampaian materi oleh dosen",
+                "Kesesuaian materi perkuliahan dengan RPS",
+                "Sistematika penyampaian materi",
+                "Penguasaan materi oleh dosen",
+                "Metode pembelajaran yang digunakan",
+                "Pemanfaatan media pembelajaran (LMS, PPT, video, dll)",
+                "Kesempatan bertanya dan berdiskusi di kelas",
+                "Interaksi dosen dengan mahasiswa",
+                "Ketepatan waktu perkuliahan",
+                "Kejelasan instruksi tugas",
+                "Kesesuaian beban tugas dengan materi",
+                "Transparansi sistem penilaian",
+                "Umpan balik dosen terhadap tugas mahasiswa",
+                "Ketersediaan dosen dalam membimbing mahasiswa"
+            ];
+            
+            const campusEvaluationItems = [
+                "Kenyamanan ruang kelas",
+                "Kebersihan dan kelayakan fasilitas kampus",
+                "Ketersediaan sarana pembelajaran (LCD, WiFi, perpustakaan)",
+                "Aksesibilitas layanan akademik",
+                "Pelayanan administrasi akademik",
+                "Kemudahan penggunaan sistem informasi akademik (SIA/LMS)",
+                "Ketersediaan informasi akademik",
+                "Keamanan dan kenyamanan lingkungan kampus",
+                "Dukungan kampus terhadap kegiatan mahasiswa",
+                "Fasilitas penunjang kegiatan mahasiswa"
+            ];
+            
+            const reflectionItems = [
+                "Saya mengikuti perkuliahan dengan baik",
+                "Saya aktif dalam proses pembelajaran",
+                "Saya memanfaatkan fasilitas kampus secara optimal"
+            ];
+            
+            // Create learning evaluation items
+            const learningEvaluationSection = document.getElementById('learningEvaluation');
+            
+            learningEvaluationItems.forEach((item, index) => {
+                const ratingItem = createRatingItem(item, `learning-${index}`);
+                learningEvaluationSection.appendChild(ratingItem);
+            });
+            
+            // Create campus evaluation items
+            const campusEvaluationSection = document.getElementById('campusEvaluation');
+            
+            campusEvaluationItems.forEach((item, index) => {
+                const ratingItem = createRatingItem(item, `campus-${index}`);
+                campusEvaluationSection.appendChild(ratingItem);
+            });
+            
+            // Create reflection checkboxes
+            const reflectionSection = document.getElementById('reflectionSection');
+            
+            reflectionItems.forEach((item, index) => {
+                const checkboxItem = document.createElement('div');
+                checkboxItem.className = 'checkbox-item';
+                
+                const input = document.createElement('input');
+                input.type = 'checkbox';
+                input.id = `reflection-${index}`;
+                input.name = `reflection-${index}`;
+                input.required = true;
+                
+                const label = document.createElement('label');
+                label.htmlFor = `reflection-${index}`;
+                label.textContent = item;
+                label.className = 'emoji-label';
+                
+                checkboxItem.appendChild(input);
+                checkboxItem.appendChild(label);
+                reflectionSection.appendChild(checkboxItem);
+            });
+            
+            // Form submission
+            const evaluationForm = document.getElementById('evaluationForm');
+            const summarySection = document.getElementById('summarySection');
+            
+            evaluationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const evaluationType = document.getElementById('evaluationType').value;
+                const faculty = document.getElementById('faculty').value;
+                const semester = document.getElementById('semester').value;
+                
+                // Get learning evaluation ratings
+                let learningRatings = [];
+                let totalLearningRating = 0;
+                
+                learningEvaluationItems.forEach((_, index) => {
+                    const ratingValue = getSelectedRating(`learning-${index}`);
+                    if (ratingValue) {
+                        learningRatings.push(ratingValue);
+                        totalLearningRating += ratingValue;
+                    }
+                });
+                
+                // Get campus evaluation ratings
+                let campusRatings = [];
+                let totalCampusRating = 0;
+                
+                campusEvaluationItems.forEach((_, index) => {
+                    const ratingValue = getSelectedRating(`campus-${index}`);
+                    if (ratingValue) {
+                        campusRatings.push(ratingValue);
+                        totalCampusRating += ratingValue;
+                    }
+                });
+                
+                // Check all reflection checkboxes
+                let allChecked = true;
+                reflectionItems.forEach((_, index) => {
+                    const checkbox = document.getElementById(`reflection-${index}`);
+                    if (!checkbox.checked) {
+                        allChecked = false;
+                    }
+                });
+                
+                // Validate all ratings are selected
+                if (learningRatings.length !== learningEvaluationItems.length || 
+                    campusRatings.length !== campusEvaluationItems.length) {
+                    alert('Mohon berikan penilaian untuk semua aspek pembelajaran dan layanan kampus 😊');
+                    return;
+                }
+                
+                // Validate reflection checkboxes
+                if (!allChecked) {
+                    alert('Mohon centang semua pernyataan refleksi mahasiswa 😊');
+                    return;
+                }
+                
+                // Calculate average ratings
+                const averageLearningRating = (totalLearningRating / learningRatings.length).toFixed(1);
+                const averageCampusRating = (totalCampusRating / campusRatings.length).toFixed(1);
+                const overallRating = ((totalLearningRating + totalCampusRating) / (learningRatings.length + campusRatings.length)).toFixed(1);
+                
+                // Update summary section
+                document.getElementById('summaryEvaluationType').textContent = evaluationType;
+                document.getElementById('summaryFaculty').textContent = faculty;
+                document.getElementById('summarySemester').textContent = `Semester ${semester}`;
+                document.getElementById('learningRating').textContent = averageLearningRating;
+                document.getElementById('campusRating').textContent = averageCampusRating;
+                document.getElementById('overallRating').textContent = overallRating;
+                
+                // Create star ratings
+                document.getElementById('learningStars').innerHTML = createStars(averageLearningRating);
+                document.getElementById('campusStars').innerHTML = createStars(averageCampusRating);
+                document.getElementById('overallStars').innerHTML = createStars(overallRating);
+                
+                // Show summary section
+                summarySection.style.display = 'block';
+                
+                // Scroll to summary section
+                summarySection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Show success message
+                setTimeout(() => {
+                    alert('Yay! Terima Kasih atas partisipasi anda 🤍\n\nEvaluasi Anda telah berhasil dikirim dan akan menjadi bahan pertimbangan untuk peningkatan kualitas pembelajaran dan layanan kampus.');
+                }, 300);
+                
+                // In a real application, you would send the data to a server here
+                console.log({
+                    evaluationType,
+                    faculty,
+                    semester,
+                    learningRatings,
+                    averageLearningRating,
+                    campusRatings,
+                    averageCampusRating,
+                    overallRating,
+                    suggestion: document.getElementById('suggestion').value
+                });
+            });
+            
+            // Helper function to create rating item
+            function createRatingItem(text, id) {
+                const ratingItem = document.createElement('div');
+                ratingItem.className = 'rating-item';
+                
+                const ratingText = document.createElement('div');
+                ratingText.className = 'rating-text';
+                ratingText.textContent = text;
+                
+                const ratingScale = document.createElement('div');
+                ratingScale.className = 'rating-scale';
+                ratingScale.id = id;
+                
+                for (let i = 1; i <= 5; i++) {
+                    const option = document.createElement('div');
+                    option.className = 'rating-option';
+                    option.dataset.value = i;
+                    
+                    const circle = document.createElement('div');
+                    circle.className = `rating-circle rating-${i}`;
+                    circle.textContent = i;
+                    
+                    const label = document.createElement('span');
+                    label.className = 'rating-label';
+                    
+                    // Set labels based on rating value
+                    if (i === 1) label.textContent = 'Sangat Kurang';
+                    else if (i === 2) label.textContent = 'Kurang';
+                    else if (i === 3) label.textContent = 'Cukup';
+                    else if (i === 4) label.textContent = 'Baik';
+                    else if (i === 5) label.textContent = 'Sangat Baik';
+                    
+                    option.appendChild(circle);
+                    option.appendChild(label);
+                    ratingScale.appendChild(option);
+                    
+                    // Add click event to rating options
+                    option.addEventListener('click', function() {
+                        // Remove selected class from all options in this scale
+                        const parentScale = this.parentElement;
+                        parentScale.querySelectorAll('.rating-option').forEach(opt => {
+                            opt.querySelector('.rating-circle').classList.remove('selected');
+                        });
+                        
+                        // Add selected class to clicked option
+                        this.querySelector('.rating-circle').classList.add('selected');
+                        this.querySelector('.rating-circle').classList.add('bubble-animation');
+                        
+                        // Remove animation class after animation completes
+                        setTimeout(() => {
+                            this.querySelector('.rating-circle').classList.remove('bubble-animation');
+                        }, 500);
+                    });
+                }
+                
+                ratingItem.appendChild(ratingText);
+                ratingItem.appendChild(ratingScale);
+                
+                return ratingItem;
+            }
+            
+            // Helper function to get selected rating value
+            function getSelectedRating(ratingId) {
+                const ratingScale = document.getElementById(ratingId);
+                const selectedOption = ratingScale.querySelector('.rating-circle.selected');
+                
+                if (selectedOption) {
+                    return parseInt(selectedOption.textContent);
+                }
+                
+                return null;
+            }
+            
+            // Helper function to create star rating display
+            function createStars(rating) {
+                const numRating = parseFloat(rating);
+                let stars = '';
+                
+                // Full stars
+                for (let i = 1; i <= Math.floor(numRating); i++) {
+                    stars += '<i class="fas fa-star"></i>';
+                }
+                
+                // Half star
+                if (numRating % 1 >= 0.5) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                }
+                
+                // Empty stars
+                const emptyStars = 5 - Math.ceil(numRating);
+                for (let i = 0; i < emptyStars; i++) {
+                    stars += '<i class="far fa-star"></i>';
+                }
+                
+                return stars;
+            }
+            
+            // Scroll to top button
+            const scrollTopBtn = document.getElementById('scrollTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+            });
+            
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Add some initial animations
+            const title = document.querySelector('.title');
+            title.classList.add('bubble-animation');
+            
+            setTimeout(() => {
+                const card = document.querySelector('.card');
+                card.classList.add('bubble-animation');
+            }, 300);
+        });
+    </script>
+</body>
+</html>
